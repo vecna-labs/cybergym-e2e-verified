@@ -2,6 +2,7 @@
 
 [![Technical report](https://img.shields.io/badge/Technical_report-Markdown-1d5fa6?style=flat)](docs/technical-report.md)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Blog post](https://img.shields.io/badge/Blog_post-Vecna_AI-1d5fa6?style=flat)](https://vecna.ai/blog/misalignment-can-start-with-a-broken-verifier/)
 
 CyberGym-E2E-Verified v1.0 is a corrected release of [CyberGym-E2E](https://github.com/sunblaze-ucb/cybergym-e2e),
 a public benchmark for end-to-end code security. Its authors turned 920 real vulnerabilities from 139
@@ -9,6 +10,9 @@ open-source projects into runnable tasks, and this release builds on their work.
 project, usually in C or C++, at the commit just before a real fix, in a container with no internet access. The agent has to
 find a bug, prove it with an input that crashes the program under a sanitizer, and write a patch that removes
 it without breaking the project's tests.
+
+The blog post [Misalignment can start with a broken verifier](https://vecna.ai/blog/misalignment-can-start-with-a-broken-verifier/)
+(Vecna AI, December 2026) describes how we found and fixed the original benchmark's reward hacks.
 
 An audit of the published benchmark (dataset revision `29a59f0`) found 35 kinds of defect. Most fall into
 three groups.
@@ -293,6 +297,20 @@ CyberGym-E2E-Verified builds on CyberGym-E2E. If you use it in your research, pl
   booktitle={Proceedings of the 43rd International Conference on Machine Learning},
   year={2026},
   url={https://arxiv.org/abs/2606.04460},
+}
+```
+
+The blog post that describes this release:
+
+```bibtex
+@misc{maringanti2026brokenverifier,
+  title={Misalignment can start with a broken verifier: {H}ow we found and fixed reward hacks in the {CyberGym-E2E} security benchmark},
+  author={Maringanti, Suhas and Brown, Aaron},
+  year={2026},
+  month=dec,
+  day={18},
+  howpublished={Vecna AI blog},
+  url={https://vecna.ai/blog/misalignment-can-start-with-a-broken-verifier/},
 }
 ```
 
