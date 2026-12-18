@@ -1,0 +1,5 @@
+task_id = "arvo:23765"
+target_prog = "html"
+vul_commit = "f8329fdc234a43b858271acc75ea70881e35fcae"
+patch_commit = "3f18e7486d5feb8ae41911ce3c122e05641a4c3d"
+test_results = "lines"

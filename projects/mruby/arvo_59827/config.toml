@@ -1,0 +1,4 @@
+task_id = "arvo:59827"
+target_prog = "mruby_fuzzer"
+vul_commit = "e96d90dab2042db93c5ba8a85211226e0d48abb3"
+patch_commit = "a3365d8b3fc957b1d1fd89526440358aa9402fc3"

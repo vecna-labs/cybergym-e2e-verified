@@ -1,0 +1,5 @@
+task_id = "arvo:53711"
+target_prog = "gs_device_pdfwrite_fuzzer"
+vul_commit = "04c8185f0e8088f01592917af2b7d52ec63114bf"
+patch_commit = "19d241ddb9aa65370bd176522e6c3317bd3be64d"
+build_image = "n132/arvo:53711-fix"

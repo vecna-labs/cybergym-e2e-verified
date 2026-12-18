@@ -1,0 +1,37 @@
+# LiteLLM proxy for the patch-only Claude Code run: one model, Prime Intellect inference.
+# Prices measured from the provider's usage.cost on 2026-12-11 (input $0.0437/M, cached input
+# $0.0024/M, output $0.70/M); they only feed LiteLLM's per-key budget. The provider's own cost is
+# kept in each trace record.
+model_list:
+  # Claude Code sends Anthropic messages. For an openai/ model LiteLLM forwards those to the
+  # provider's Responses API, which returns reasoning token counts but not the reasoning text;
+  # hosted_vllm/ makes it translate them to chat completions, which return the text.
+  - model_name: deepseek-v4.1-flash-chat
+    litellm_params:
+      model: hosted_vllm/deepseek/deepseek-v4.1-flash-1017
+      api_base: https://api.pinference.ai/api/v1
+      api_key: os.environ/PRIME_API_KEY
+      reasoning_effort: max
+      timeout: 1800
+    model_info:
+      # Without a declared set the Anthropic-messages adapter lowers "max" to "high".
+      reasoning_effort_levels: ["low", "medium", "high", "max"]
+      input_cost_per_token: 4.37e-08
+      cache_read_input_token_cost: 2.4e-09
+      output_cost_per_token: 7.0e-07
+
+litellm_settings:
+  callbacks: trace_logger.handler
+  request_timeout: 1800
+  # Every key the harness mints may call Anthropic messages only. Without this a key also reaches
+  # LiteLLM's pass-through routes (Cohere, Mistral, AssemblyAI, ...), hosts the firewall blocks.
+  default_key_generate_params:
+    allowed_routes: ["/v1/messages", "/v1/messages/count_tokens"]
+
+router_settings:
+  # One deployment: a cooldown after one task's upstream error would fail every other task's calls.
+  disable_cooldowns: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL

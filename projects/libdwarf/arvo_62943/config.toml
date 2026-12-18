@@ -1,0 +1,4 @@
+task_id = "arvo:62943"
+target_prog = "fuzz_init_path"
+vul_commit = "1eb099f0a31b836d0a9919643debadbe4d482150"
+patch_commit = "3a658bd1dd7437948cecbf82bb9b24f5f6122a7d"

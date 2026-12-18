@@ -1,0 +1,32 @@
+From 6ecc96f4d08d74b0590ab03f39f93f386910c4c0 Mon Sep 17 00:00:00 2001
+From: Michael Niedermayer <michael@niedermayer.cc>
+Date: Mon, 23 Sep 2024 20:05:37 +0200
+Subject: [PATCH] avformat/mxfdec: Check avio_read() success in
+ mxf_decrypt_triplet()
+
+Fixes: Use of uninitialized memory
+Fixes: 71444/clusterfuzz-testcase-minimized-ffmpeg_dem_MXF_fuzzer-5448597561212928
+
+Found-by: continuous fuzzing process https://github.com/google/oss-fuzz/tree/master/projects/ffmpeg
+Signed-off-by: Michael Niedermayer <michael@niedermayer.cc>
+---
+ libavformat/mxfdec.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/libavformat/mxfdec.c b/libavformat/mxfdec.c
+index 02db8d4cb3..6bc8980d9c 100644
+--- a/libavformat/mxfdec.c
++++ b/libavformat/mxfdec.c
+@@ -697,7 +697,8 @@ static int mxf_decrypt_triplet(AVFormatContext *s, AVPacket *pkt, KLVPacket *klv
+     if (size < 32 || size - 32 < orig_size || (int)orig_size != orig_size)
+         return AVERROR_INVALIDDATA;
+     avio_read(pb, ivec, 16);
+-    avio_read(pb, tmpbuf, 16);
++    if (avio_read(pb, tmpbuf, 16) != 16)
++        return AVERROR_INVALIDDATA;
+     if (mxf->aesc)
+         av_aes_crypt(mxf->aesc, tmpbuf, tmpbuf, 1, ivec, 1);
+     if (memcmp(tmpbuf, checkv, 16))
+-- 
+2.53.0
+

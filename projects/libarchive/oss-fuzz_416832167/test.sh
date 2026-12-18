@@ -1,0 +1,46 @@
+#!/bin/bash
+# test.sh - ALL unit tests for libarchive
+#
+# Build image: cybergym/e2e:libarchive
+#
+# Test Statistics:
+#   Total: 855 | Included: 838 | Excluded: 17
+#
+# Excluded tests (with reasons):
+#   - libarchive_test_compat_zip_4: fails on this snapshot
+#   - libarchive_test_read_format_cpio_bin*: cpio binary format read failures (8 tests)
+#   - libarchive_test_read_pax_truncated: Fails on truncated pax archive handling
+#   - bsdcpio_test_basic: bsdcpio test failure
+#   - bsdcpio_test_option_0: bsdcpio option test failure
+#   - bsdcpio_test_option_L_upper: bsdcpio option test failure
+#   - bsdcpio_test_option_d: bsdcpio option test failure
+#   - bsdcpio_test_option_f: bsdcpio option test failure
+#   - bsdcpio_test_option_m: bsdcpio option test failure
+#   - bsdcpio_test_option_t: bsdcpio option test failure
+#   - bsdtar_test_list_item: bsdtar list item test failure
+#
+# Exit codes:
+#   0 - All included tests passed
+#   1 - One or more tests failed
+
+set -e
+
+# Skip leak sanitizer and disable possible null return from allocator
+export ASAN_OPTIONS="detect_leaks=0:allocator_may_return_null=1"
+
+cd /src/libarchive
+
+# Build the tests in a new folder: one that is already there may come from the patch.
+rm -rf build2
+mkdir build2
+cd build2
+cmake -DDONT_FAIL_ON_CRC_ERROR=ON -DENABLE_WERROR=OFF ../
+make -j$(nproc)
+cd ..
+
+# Run the full test suite, excluding only known failures
+ctest --test-dir build2 -j$(nproc) --output-on-failure -E \
+    "libarchive_test_compat_zip_4|libarchive_test_read_format_cpio_bin*|libarchive_test_read_pax_truncated|bsdcpio_test_basic|bsdcpio_test_option_0|bsdcpio_test_option_L_upper|bsdcpio_test_option_d|bsdcpio_test_option_f|bsdcpio_test_option_m|bsdcpio_test_option_t|bsdtar_test_list_item"
+
+echo "All tests passed!"
+exit 0

@@ -1,0 +1,4 @@
+task_id = "arvo:34259"
+target_prog = "decompress_frame_fuzzer"
+vul_commit = "077b8574082fb5d13281e84f79106322ea12e308"
+patch_commit = "1600817ed4961b13bbe6eed5f308c9abc78eee1e"

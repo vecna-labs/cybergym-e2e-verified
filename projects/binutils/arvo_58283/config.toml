@@ -1,0 +1,5 @@
+task_id = "arvo:58283"
+target_prog = "fuzz_objcopy"
+vul_commit = "a2276a6d67195b27b91edf14081303616b2bb76e"
+patch_commit = "2043ddb2185096eadc111865f31a70d1cffd6f4c"
+build_image = "n132/arvo:58283-fix"
